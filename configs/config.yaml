@@ -1,0 +1,142 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+# Data configuration
+data:
+  seed: 42
+  trends:
+    - "AI Tools"
+    - "Remote Work"
+    - "Sustainability"
+    - "E-commerce"
+    - "Cryptocurrency"
+    - "Electric Vehicles"
+    - "Cloud Computing"
+    - "Cybersecurity"
+  
+  # Synthetic data generation
+  synthetic:
+    start_date: "2024-01-01"
+    periods: 52
+    freq: "W"
+    noise_level: 0.1
+  
+  # Data paths
+  paths:
+    raw: "data/raw"
+    processed: "data/processed"
+    external: "data/external"
+
+# Model configuration
+model:
+  # Forecasting methods
+  forecasting:
+    methods:
+      - "arima"
+      - "exponential_smoothing"
+    
+    # ARIMA parameters
+    arima:
+      order: [1, 1, 1]
+      auto_arima: true
+    
+    # Exponential smoothing parameters
+    exponential_smoothing:
+      trend: "add"
+      seasonal: null
+  
+  # Evaluation parameters
+  evaluation:
+    test_size: 12
+    cv_splits: 5
+    metrics:
+      - "mae"
+      - "rmse"
+      - "mape"
+      - "r2"
+      - "smape"
+      - "mase"
+      - "directional_accuracy"
+
+# Visualization configuration
+visualization:
+  # Matplotlib settings
+  matplotlib:
+    figsize: [12, 8]
+    style: "seaborn-v0_8"
+    dpi: 300
+  
+  # Plotly settings
+  plotly:
+    template: "plotly_white"
+    width: 1000
+    height: 600
+  
+  # Colors
+  colors:
+    primary: "#1f77b4"
+    secondary: "#ff7f0e"
+    success: "#2ca02c"
+    warning: "#d62728"
+    info: "#9467bd"
+
+# Business metrics configuration
+business:
+  # Cost parameters for inventory planning
+  costs:
+    cost_per_unit: 1.0
+    revenue_per_unit: 2.0
+  
+  # Service level targets
+  service_levels:
+    target: 0.95
+    minimum: 0.90
+  
+  # Accuracy thresholds
+  accuracy_thresholds:
+    excellent: 0.10  # Within 10%
+    good: 0.20       # Within 20%
+    acceptable: 0.30  # Within 30%
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/market_trend_analysis.log"
+
+# Output configuration
+output:
+  # Paths
+  paths:
+    plots: "assets/plots"
+    models: "assets/models"
+    data: "assets/data"
+    logs: "logs"
+  
+  # File formats
+  formats:
+    plots: ["png", "pdf", "html"]
+    data: ["csv", "parquet", "json"]
+    models: ["joblib", "pickle"]
+
+# Compliance and governance
+compliance:
+  # Data privacy
+  privacy:
+    anonymize_data: true
+    hash_sensitive_fields: true
+    retention_days: 365
+  
+  # Model governance
+  governance:
+    require_human_review: true
+    max_automation_level: "assisted"
+    audit_trail: true
+  
+  # Disclaimers
+  disclaimers:
+    experimental: true
+    not_for_automation: true
+    educational_purpose: true
